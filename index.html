@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passage – Passwort Manager</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="auth-screen" class="auth-card">
+        <p class="eyebrow">Passage</p>
+        <h1 id="auth-title">Vault erstellen</h1>
+        <p id="auth-description" class="muted">
+          Schütze deinen lokalen Passwort-Tresor mit einer Master-Passphrase.
+        </p>
+        <p id="auth-error" class="error" role="alert" hidden></p>
+        <form id="setup-form" class="stack">
+          <label>
+            Master-Passphrase
+            <input id="setup-passphrase" type="password" autocomplete="new-password" minlength="12" required />
+          </label>
+          <label>
+            Passphrase wiederholen
+            <input id="setup-confirm" type="password" autocomplete="new-password" minlength="12" required />
+          </label>
+          <button type="submit" class="primary">Vault erstellen</button>
+        </form>
+        <form id="unlock-form" class="stack" hidden>
+          <label>
+            Master-Passphrase
+            <input id="unlock-passphrase" type="password" autocomplete="current-password" required />
+          </label>
+          <button type="submit" class="primary">Entsperren</button>
+        </form>
+        <p class="hint">Die Passphrase wird nicht gespeichert. Ohne sie ist dein Vault nicht zugänglich.</p>
+      </section>
+
+      <section id="vault-screen" hidden>
+        <div class="vault-layout">
+          <aside class="sidebar">
+            <div class="sidebar-heading">
+              <p class="eyebrow">Passage</p>
+              <h1>Mein Vault</h1>
+            </div>
+            <nav class="sidebar-nav" aria-label="Vault-Navigation">
+              <button id="filter-all" class="nav-item active" type="button">Alle Einträge</button>
+              <button id="filter-recent" class="nav-item" type="button">Zuletzt bearbeitet</button>
+            </nav>
+            <div class="sidebar-footer">
+              <p class="hint">Lokal verschlüsselt im Browser gespeichert.</p>
+              <button id="vault-lock" type="button">Vault sperren</button>
+            </div>
+          </aside>
+          <div class="vault-main">
+            <header class="toolbar">
+              <div>
+                <p class="eyebrow">Vault</p>
+                <h2 id="vault-heading">Alle Einträge</h2>
+              </div>
+              <div class="toolbar-actions">
+                <button id="generator-open" type="button">Generator</button>
+                <button id="entry-add" type="button" class="primary">Neuer Eintrag</button>
+              </div>
+            </header>
+            <div class="vault-controls">
+              <input id="search" type="search" placeholder="Einträge durchsuchen…" aria-label="Einträge durchsuchen" />
+              <span id="entry-count" class="muted"></span>
+            </div>
+            <div id="entries-list" class="entries-list"></div>
+            <p id="empty-state" class="empty-state" hidden>Keine Einträge gefunden.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="entry-dialog">
+      <form id="entry-form" class="dialog-card stack">
+        <div class="dialog-header">
+          <h2 id="entry-dialog-title">Neuer Eintrag</h2>
+          <button type="button" data-close="entry-dialog" aria-label="Schließen">×</button>
+        </div>
+        <label>
+          Titel
+          <input id="entry-title-input" maxlength="200" required />
+        </label>
+        <label>
+          Benutzername
+          <input id="entry-username" autocomplete="off" />
+        </label>
+        <label>
+          URL
+          <input id="entry-url" type="url" placeholder="https://example.com" />
+        </label>
+        <label>
+          Passwort
+          <span class="input-action">
+            <input id="entry-password" autocomplete="new-password" />
+            <button id="entry-generate" type="button">Generieren</button>
+          </span>
+        </label>
+        <label>
+          Notizen
+          <textarea id="entry-notes" rows="3"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button type="button" data-close="entry-dialog">Abbrechen</button>
+          <button type="submit" class="primary">Speichern</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="generator-dialog">
+      <div class="dialog-card stack">
+        <div class="dialog-header">
+          <h2>Passwortgenerator</h2>
+          <button type="button" data-close="generator-dialog" aria-label="Schließen">×</button>
+        </div>
+        <label>
+          Länge: <output id="generator-length-value">16</output>
+          <input id="generator-length" type="range" min="8" max="64" value="16" />
+        </label>
+        <div class="checkbox-grid">
+          <label><input id="gen-lowercase" type="checkbox" checked /> Kleinbuchstaben</label>
+          <label><input id="gen-uppercase" type="checkbox" checked /> Großbuchstaben</label>
+          <label><input id="gen-numbers" type="checkbox" checked /> Zahlen</label>
+          <label><input id="gen-symbols" type="checkbox" checked /> Sonderzeichen</label>
+        </div>
+        <label>
+          Generiertes Passwort
+          <input id="generator-output" readonly />
+        </label>
+        <p id="generator-error" class="error" hidden></p>
+        <div class="dialog-actions">
+          <button id="generator-generate" type="button">Neu generieren</button>
+          <button id="generator-copy" type="button">Kopieren</button>
+          <button id="generator-use" type="button" class="primary">Übernehmen</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
